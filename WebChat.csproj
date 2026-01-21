@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Exclude test project folder from compilation -->
+  <ItemGroup>
+    <Compile Remove="WebChat.Tests\**" />
+    <Content Remove="WebChat.Tests\**" />
+    <EmbeddedResource Remove="WebChat.Tests\**" />
+    <None Remove="WebChat.Tests\**" />
+  </ItemGroup>
+
+  <!-- Exclude MCP server folder from compilation (separate project) -->
+  <ItemGroup>
+    <Compile Remove="McpServer\**" />
+    <Content Remove="McpServer\**" />
+    <EmbeddedResource Remove="McpServer\**" />
+    <None Remove="McpServer\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.AI.OpenAI" Version="2.8.0-beta.1" />
+    <PackageReference Include="Azure.Identity" Version="1.17.1" />
+    <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.4.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.2" />
+
+    <!-- FIXED: upgraded to match Azure.Identity -->
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.81.0" />
+
+    <!-- FIXED: pinned to the actual available version -->
+    <PackageReference Include="ModelContextProtocol" Version="0.6.0-preview.1" />
+  </ItemGroup>
+
+</Project>
